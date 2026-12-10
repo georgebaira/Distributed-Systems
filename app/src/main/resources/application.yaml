@@ -1,3 +1,17 @@
 spring:
   application:
     name: petcare
+  datasource:
+    url: jdbc:postgresql://localhost:5432/petcare
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
